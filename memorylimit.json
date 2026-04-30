@@ -1,0 +1,42 @@
+{
+  "displayName": "Per namespace Kubernetes Container Memory limit utilization [SUM]",
+  "documentation": {
+    "subject": "Memory Limit Utilization more than 40 Percentage"
+  },
+  "userLabels": {},
+  "conditions": [
+    {
+      "displayName": "Kubernetes Container - Memory limit utilization",
+      "conditionThreshold": {
+        "filter": "resource.type = \"k8s_container\" AND metric.type = \"kubernetes.io/container/memory/limit_utilization\"",
+        "aggregations": [
+          {
+            "alignmentPeriod": "60s",
+            "crossSeriesReducer": "REDUCE_SUM",
+            "groupByFields": [
+              "resource.label.namespace_name"
+            ],
+            "perSeriesAligner": "ALIGN_MEAN"
+          }
+        ],
+        "comparison": "COMPARISON_GT",
+        "duration": "0s",
+        "trigger": {
+          "count": 1
+        },
+        "thresholdValue": 40
+      }
+    }
+  ],
+  "alertStrategy": {
+    "notificationPrompts": [
+      "OPENED"
+    ]
+  },
+  "combiner": "OR",
+  "enabled": true,
+  "notificationChannels": [
+    "projects/XXX/notificationChannels/4169085454337382831"
+  ],
+  "severity": "SEVERITY_UNSPECIFIED"
+}
